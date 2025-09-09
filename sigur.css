@@ -1,0 +1,655 @@
+/* SIGUR - Sistema Integral de Gestión de Unidades Renales */
+/* CSS Principal */
+
+:root {
+    --primary-color: #0066cc;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --sigur-blue: #1e40af;
+    --sigur-green: #059669;
+    --sigur-orange: #ea580c;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar-brand i {
+    color: #ffc107;
+}
+
+/* Sidebar */
+.sidebar-nav {
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    background-color: #f8f9fa;
+}
+
+.sidebar-nav .nav-link {
+    color: var(--dark-color);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: left;
+    width: 100%;
+}
+
+.sidebar-nav .nav-link:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sidebar-nav .nav-link.active {
+    background-color: var(--sigur-blue);
+    color: white;
+}
+
+.sidebar-nav .nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content */
+.tab-content {
+    min-height: calc(100vh - 56px);
+    padding: 2rem;
+}
+
+/* Cards */
+.card {
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background-color: var(--light-color);
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+}
+
+/* KPI Cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-warning,
+.card.bg-info,
+.card.bg-danger {
+    background: linear-gradient(135deg, var(--primary-color), #4a90e2);
+}
+
+.card.bg-success {
+    background: linear-gradient(135deg, var(--success-color), #5cb85c);
+}
+
+.card.bg-warning {
+    background: linear-gradient(135deg, var(--warning-color), #f0ad4e);
+}
+
+.card.bg-info {
+    background: linear-gradient(135deg, var(--info-color), #5bc0de);
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: var(--sigur-blue);
+    box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--dark-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--sigur-blue);
+    border-color: var(--sigur-blue);
+}
+
+.btn-primary:hover {
+    background-color: #1e3a8a;
+    border-color: #1e3a8a;
+}
+
+.btn-success {
+    background-color: var(--sigur-green);
+    border-color: var(--sigur-green);
+}
+
+.btn-success:hover {
+    background-color: #047857;
+    border-color: #047857;
+}
+
+.btn-warning {
+    background-color: var(--sigur-orange);
+    border-color: var(--sigur-orange);
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #c2410c;
+    border-color: #c2410c;
+    color: white;
+}
+
+/* Tables */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    background-color: var(--light-color);
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    padding: 1rem 0.75rem;
+}
+
+.table td {
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Dashboard específico */
+.kpi-card {
+    transition: transform 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Historia Clínica */
+.form-section {
+    border-left: 4px solid var(--sigur-blue);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-section h6 {
+    color: var(--sigur-blue);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Formularios con campos condicionales */
+.conditional-field {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.conditional-field.show {
+    opacity: 1;
+    max-height: 500px;
+}
+
+/* Anemia IA */
+.prediction-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.prediction-value {
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Ronda Médica */
+.ronda-medica-row {
+    transition: background-color 0.3s ease;
+}
+
+.ronda-medica-row:hover {
+    background-color: #e3f2fd !important;
+}
+
+.lab-value {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.lab-value.normal {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.lab-value.abnormal {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.lab-value.critical {
+    background-color: #f5c6cb;
+    color: #721c24;
+    border: 1px solid #f1b0b7;
+}
+
+/* Enfermería */
+.patient-status-badge {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+
+.patient-status-badge.stable {
+    color: #155724;
+    background-color: #d4edda;
+}
+
+.patient-status-badge.attention {
+    color: #856404;
+    background-color: #fff3cd;
+}
+
+.patient-status-badge.critical {
+    color: #721c24;
+    background-color: #f8d7da;
+}
+
+/* Acceso Vascular */
+.access-evaluation {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--info-color);
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.test-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    margin: 0.25rem 0;
+    background-color: white;
+    border-radius: 0.25rem;
+    border: 1px solid #e9ecef;
+}
+
+.test-result.normal {
+    border-left: 4px solid var(--success-color);
+}
+
+.test-result.abnormal {
+    border-left: 4px solid var(--warning-color);
+}
+
+.test-result.critical {
+    border-left: 4px solid var(--danger-color);
+}
+
+/* Farmacia */
+.medication-item {
+    background-color: white;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.medication-item:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.medication-internal {
+    border-left: 4px solid var(--success-color);
+}
+
+.medication-external {
+    border-left: 4px solid var(--warning-color);
+}
+
+.expiration-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.expiration-critical {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+/* Reportes */
+.report-generator {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.report-option {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin: 0.5rem 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.report-option:hover {
+    background-color: #e9ecef;
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+/* Modales */
+.modal-dialog {
+    margin: 1.75rem auto;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+
+.modal-header {
+    background-color: var(--sigur-blue);
+    color: white;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: none;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+/* Alertas y Notificaciones */
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+    padding: 1rem 1.5rem;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    color: #856404;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+    color: #0c5460;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Loading States */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Progress Bars Personalizadas */
+.progress {
+    height: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(135deg, var(--success-color), #5cb85c);
+    transition: width 0.6s ease;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar-nav {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        z-index: 1050;
+        background-color: white;
+        box-shadow: 0.5rem 0 1rem rgba(0, 0, 0, 0.15);
+        transition: left 0.3s ease;
+    }
+
+    .sidebar-nav.show {
+        left: 0;
+    }
+
+    .tab-content {
+        padding: 1rem;
+    }
+
+    .card {
+        margin-bottom: 1rem;
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .btn-group .btn {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .kpi-card h4 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar-nav,
+    .navbar,
+    .btn,
+    .modal {
+        display: none !important;
+    }
+
+    .tab-content {
+        padding: 0;
+    }
+
+    .card {
+        border: 1px solid #000;
+        break-inside: avoid;
+    }
+
+    .table {
+        font-size: 0.8rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.25rem;
+    }
+}
+
+/* Utilities */
+.text-sigur-blue { color: var(--sigur-blue) !important; }
+.text-sigur-green { color: var(--sigur-green) !important; }
+.text-sigur-orange { color: var(--sigur-orange) !important; }
+
+.bg-sigur-blue { background-color: var(--sigur-blue) !important; }
+.bg-sigur-green { background-color: var(--sigur-green) !important; }
+.bg-sigur-orange { background-color: var(--sigur-orange) !important; }
+
+.border-sigur-blue { border-color: var(--sigur-blue) !important; }
+.border-sigur-green { border-color: var(--sigur-green) !important; }
+.border-sigur-orange { border-color: var(--sigur-orange) !important; }
+
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.3s ease; }
+
+/* Scrollbars */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Tooltips personalizados */
+.tooltip {
+    font-size: 0.875rem;
+}
+
+.tooltip-inner {
+    background-color: var(--dark-color);
+    color: white;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--dark-color);
+}
+
+/* Estados específicos de SIGUR */
+.patient-critical {
+    background-color: #fff5f5 !important;
+    border-left: 4px solid var(--danger-color) !important;
+}
+
+.patient-attention {
+    background-color: #fffbeb !important;
+    border-left: 4px solid var(--warning-color) !important;
+}
+
+.patient-stable {
+    background-color: #f0fff4 !important;
+    border-left: 4px solid var(--success-color) !important;
+}
+
+/* Iconos de estado */
+.status-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.status-icon.online {
+    background-color: var(--success-color);
+}
+
+.status-icon.offline {
+    background-color: var(--secondary-color);
+}
+
+.status-icon.alert {
+    background-color: var(--danger-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}

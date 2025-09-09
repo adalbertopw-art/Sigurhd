@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGUR - Sistema Integral de Gestión de Unidades Renales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="static/css/sigur.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#dashboard">
+                <i class="fas fa-hospital-symbol me-2"></i>SIGUR
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user-md me-1"></i>
+                    <span id="current-user">Dr. Nephrologo</span> |
+                    <span id="current-unit">Unidad Central</span>
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-2 bg-light border-end">
+                <div class="sidebar-nav p-3">
+                    <div class="nav nav-pills flex-column" id="nav-tab" role="tablist">
+                        <!-- Dashboard -->
+                        <button class="nav-link active mb-2" id="dashboard-tab" data-bs-toggle="pill" data-bs-target="#dashboard" role="tab">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </button>
+
+                        <!-- Historia Clínica Médica -->
+                        <button class="nav-link mb-2" id="historia-clinica-tab" data-bs-toggle="pill" data-bs-target="#historia-clinica" role="tab">
+                            <i class="fas fa-file-medical me-2"></i>Historia Clínica
+                        </button>
+
+                        <!-- Ronda Médica -->
+                        <button class="nav-link mb-2" id="ronda-medica-tab" data-bs-toggle="pill" data-bs-target="#ronda-medica" role="tab">
+                            <i class="fas fa-stethoscope me-2"></i>Ronda Médica
+                        </button>
+
+                        <!-- Módulo de Enfermería -->
+                        <button class="nav-link mb-2" id="enfermeria-tab" data-bs-toggle="pill" data-bs-target="#enfermeria" role="tab">
+                            <i class="fas fa-user-nurse me-2"></i>Enfermería
+                        </button>
+
+                        <!-- Anemia con IA -->
+                        <button class="nav-link mb-2" id="anemia-ia-tab" data-bs-toggle="pill" data-bs-target="#anemia-ia" role="tab">
+                            <i class="fas fa-brain me-2"></i>Anemia IA
+                        </button>
+
+                        <!-- Trabajo Social -->
+                        <button class="nav-link mb-2" id="trabajo-social-tab" data-bs-toggle="pill" data-bs-target="#trabajo-social" role="tab">
+                            <i class="fas fa-hands-helping me-2"></i>Trabajo Social
+                        </button>
+
+                        <!-- Psicología -->
+                        <button class="nav-link mb-2" id="psicologia-tab" data-bs-toggle="pill" data-bs-target="#psicologia" role="tab">
+                            <i class="fas fa-brain me-2"></i>Psicología
+                        </button>
+
+                        <!-- Farmacia -->
+                        <button class="nav-link mb-2" id="farmacia-tab" data-bs-toggle="pill" data-bs-target="#farmacia" role="tab">
+                            <i class="fas fa-pills me-2"></i>Farmacia
+                        </button>
+
+                        <!-- Trasplante (CAC) -->
+                        <button class="nav-link mb-2" id="trasplante-tab" data-bs-toggle="pill" data-bs-target="#trasplante" role="tab">
+                            <i class="fas fa-heart me-2"></i>Trasplante CAC
+                        </button>
+
+                        <!-- Laboratorios -->
+                        <button class="nav-link mb-2" id="laboratorios-tab" data-bs-toggle="pill" data-bs-target="#laboratorios" role="tab">
+                            <i class="fas fa-vials me-2"></i>Laboratorios
+                        </button>
+
+                        <!-- Reportes -->
+                        <button class="nav-link mb-2" id="reportes-tab" data-bs-toggle="pill" data-bs-target="#reportes" role="tab">
+                            <i class="fas fa-chart-bar me-2"></i>Reportes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-10">
+                <div class="tab-content p-4" id="nav-tabContent">
+
+                    <!-- Dashboard -->
+                    <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2><i class="fas fa-tachometer-alt me-2"></i>Dashboard Principal</h2>
+                            <div class="btn-group">
+                                <button class="btn btn-outline-primary btn-sm" onclick="refreshDashboard()">
+                                    <i class="fas fa-sync-alt me-1"></i>Actualizar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- KPI Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h4 id="total-pacientes">220</h4>
+                                                <p class="mb-0">Total Pacientes</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-users fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h4 id="ktv-cumplimiento">92%</h4>
+                                                <p class="mb-0">Kt/V Adecuado</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-check-circle fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-warning text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h4 id="anemia-control">87%</h4>
+                                                <p class="mb-0">Hb en Rango</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-heart fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-info text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h4 id="glosas-rips">1.8%</h4>
+                                                <p class="mb-0">Glosas RIPS</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-file-invoice fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts and Tables -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Distribución por Modalidad</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="modalityChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Tendencia Indicadores Calidad</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="qualityTrendChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historia Clínica Médica -->
+                    <div class="tab-pane fade" id="historia-clinica" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2><i class="fas fa-file-medical me-2"></i>Historia Clínica Médica</h2>
+                            <div class="btn-group">
+                                <button class="btn btn-primary btn-sm" onclick="nuevaHistoriaClinica()">
+                                    <i class="fas fa-plus me-1"></i>Nueva Historia
+                                </button>
+                                <button class="btn btn-success btn-sm" onclick="transcripcionVoz()">
+                                    <i class="fas fa-microphone me-1"></i>Transcripción IA
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Búsqueda de Pacientes -->
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" id="buscar-paciente" placeholder="Buscar paciente por nombre o documento">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select class="form-control" id="filtro-modalidad">
+                                            <option value="">Todas las modalidades</option>
+                                            <option value="HD">Hemodiálisis</option>
+                                            <option value="DP">Diálisis Peritoneal</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-outline-primary" onclick="buscarPacientes()">
+                                            <i class="fas fa-search me-1"></i>Buscar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulario de Historia Clínica -->
+                        <div class="card" id="historia-clinica-form" style="display: none;">
+                            <div class="card-header">
+                                <h5>Historia Clínica - <span id="paciente-seleccionado">Nuevo Paciente</span></h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="form-historia-clinica">
+                                    <!-- Datos Demográficos -->
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <h6>Datos Demográficos</h6>
+                                            <div class="mb-2">
+                                                <label class="form-label">Nombre Completo *</label>
+                                                <input type="text" class="form-control" id="nombre-completo" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label">Documento *</label>
+                                                <input type="text" class="form-control" id="documento" required>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Edad</label>
+                                                    <input type="number" class="form-control" id="edad">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Género</label>
+                                                    <select class="form-control" id="genero">
+                                                        <option value="">Seleccionar</option>
+                                                        <option value="M">Masculino</option>
+                                                        <option value="F">Femenino</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Modalidad de Terapia</h6>
+                                            <div class="mb-2">
+                                                <label class="form-label">Modalidad *</label>
+                                                <select class="form-control" id="modalidad-terapia" onchange="mostrarCamposModalidad()" required>
+                                                    <option value="">Seleccionar modalidad</option>
+                                                    <option value="HD">Hemodiálisis</option>
+                                                    <option value="DP">Diálisis Peritoneal</option>
+                                                </select>
+                                            </div>
+                                            <div id="campos-hd" style="display: none;">
+                                                <div class="mb-2">
+                                                    <label class="form-label">Turno HD</label>
+                                                    <select class="form-control" id="turno-hd">
+                                                        <option value="">Seleccionar turno</option>
+                                                        <option value="LMV">Lunes-Miércoles-Viernes</option>
+                                                        <option value="MJS">Martes-Jueves-Sábado</option>
+                                                    </select>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">Acceso Vascular</label>
+                                                    <select class="form-control" id="acceso-vascular">
+                                                        <option value="">Seleccionar acceso</option>
+                                                        <option value="FAV">Fístula Arteriovenosa</option>
+                                                        <option value="Injerto">Injerto Vascular</option>
+                                                        <option value="Cateter">Catéter Central</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div id="campos-dp" style="display: none;">
+                                                <div class="mb-2">
+                                                    <label class="form-label">Tipo DP</label>
+                                                    <select class="form-control" id="tipo-dp">
+                                                        <option value="">Seleccionar tipo</option>
+                                                        <option value="CAPD">CAPD</option>
+                                                        <option value="APD">APD</option>
+                                                        <option value="DPIA">DPIA</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Motivo de Consulta -->
+                                    <div class="mb-3">
+                                        <h6>Motivo de Consulta *</h6>
+                                        <textarea class="form-control" id="motivo-consulta" rows="3" required placeholder="Describa el motivo de la consulta..."></textarea>
+                                        <small class="text-muted">Use el botón de transcripción IA para dictar automáticamente</small>
+                                    </div>
+
+                                    <!-- Antecedentes -->
+                                    <div class="mb-3">
+                                        <h6>Antecedentes</h6>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Antecedentes Personales</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="diabetes">
+                                                    <label class="form-check-label" for="diabetes">Diabetes Mellitus</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="hipertension">
+                                                    <label class="form-check-label" for="hipertension">Hipertensión Arterial</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="cardiopatia">
+                                                    <label class="form-check-label" for="cardiopatia">Cardiopatía</label>
+                                                </div>
+                                                <textarea class="form-control mt-2" id="otros-antecedentes" placeholder="Otros antecedentes..."></textarea>
+                                            </div>
+                                            <div class="col-md-6" id="comorbilidades-genero-edad">
+                                                <label class="form-label">Comorbilidades Específicas</label>
+                                                <div id="comorbilidades-femeninas" style="display: none;">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="osteoporosis">
+                                                        <label class="form-check-label" for="osteoporosis">Osteoporosis</label>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">Planificación Familiar</label>
+                                                        <select class="form-control" id="planificacion-familiar">
+                                                            <option value="">No aplica</option>
+                                                            <option value="Anticonceptivos">Anticonceptivos</option>
+                                                            <option value="Embarazo">Embarazo</option>
+                                                            <option value="Lactancia">Lactancia</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div id="comorbilidades-masculinas" style="display: none;">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="hiperplasia-prostatica">
+                                                        <label class="form-check-label" for="hiperplasia-prostatica">Hiperplasia Prostática</label>
+                                                    </div>
+                                                </div>
+                                                <div id="estudios-sugeridos">
+                                                    <label class="form-label">Estudios Sugeridos por IA</label>
+                                                    <div class="alert alert-info">
+                                                        <small id="sugerencias-estudios">Seleccione género y edad para ver sugerencias automáticas</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Vacunación -->
+                                    <div class="mb-3">
+                                        <h6>Estado de Vacunación</h6>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Vacunas PAI</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="hepatitis-b">
+                                                    <label class="form-check-label" for="hepatitis-b">Hepatitis B</label>
+                                                    <input type="date" class="form-control form-control-sm mt-1" id="fecha-hepatitis-b">
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="influenza">
+                                                    <label class="form-check-label" for="influenza">Influenza</label>
+                                                    <input type="date" class="form-control form-control-sm mt-1" id="fecha-influenza">
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="neumococica">
+                                                    <label class="form-check-label" for="neumococica">Neumocócica</label>
+                                                    <input type="date" class="form-control form-control-sm mt-1" id="fecha-neumococica">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Otras Vacunas Recomendadas</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="covid-19">
+                                                    <label class="form-check-label" for="covid-19">COVID-19</label>
+                                                    <input type="date" class="form-control form-control-sm mt-1" id="fecha-covid-19">
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="tetanos">
+                                                    <label class="form-check-label" for="tetanos">Tétanos</label>
+                                                    <input type="date" class="form-control form-control-sm mt-1" id="fecha-tetanos">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Examen Físico -->
+                                    <div class="mb-3">
+                                        <h6>Examen Físico *</h6>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <label class="form-label">Signos Vitales</label>
+                                                <div class="mb-2">
+                                                    <label class="form-label">PA (mmHg)</label>
+                                                    <input type="text" class="form-control" id="presion-arterial" placeholder="120/80">
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">FC (lpm)</label>
+                                                    <input type="number" class="form-control" id="frecuencia-cardiaca">
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">Peso (kg)</label>
+                                                    <input type="number" step="0.1" class="form-control" id="peso">
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">Peso Seco (kg)</label>
+                                                    <input type="number" step="0.1" class="form-control" id="peso-seco">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Examen Cardiovascular</label>
+                                                <textarea class="form-control" id="examen-cardiovascular" rows="6" placeholder="Ruidos cardíacos, soplos, galopes, edemas..."></textarea>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">Examen Específico por Modalidad</label>
+                                                <div id="examen-hd" style="display: none;">
+                                                    <textarea class="form-control" id="examen-acceso-vascular" rows="3" placeholder="Estado del acceso vascular: thrill, soplo, sitio de canulación..."></textarea>
+                                                </div>
+                                                <div id="examen-dp" style="display: none;">
+                                                    <textarea class="form-control" id="examen-cateter-dp" rows="3" placeholder="Catéter DP: sitio de salida, túnel, signos de infección..."></textarea>
+                                                </div>
+                                                <textarea class="form-control mt-2" id="otros-hallazgos" rows="3" placeholder="Otros hallazgos del examen físico..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Diagnósticos -->
+                                    <div class="mb-3">
+                                        <h6>Diagnósticos *</h6>
+                                        <div class="mb-2">
+                                            <label class="form-label">Diagnóstico Principal</label>
+                                            <input type="text" class="form-control" id="diagnostico-principal" placeholder="Ej: Enfermedad renal crónica estadio 5 (N18.6)" required>
+                                            <small class="text-muted">Autocompletado con códigos CIE-10</small>
+                                        </div>
+                                        <div class="mb-2">
+                                            <label class="form-label">Diagnósticos Secundarios</label>
+                                            <textarea class="form-control" id="diagnosticos-secundarios" rows="3" placeholder="Diagnósticos adicionales con códigos CIE-10..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Plan de Tratamiento -->
+                                    <div class="mb-3">
+                                        <h6>Plan de Tratamiento *</h6>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Prescripción de Medicamentos</label>
+                                                <div id="medicamentos-internos">
+                                                    <h6>Medicamentos Internos</h6>
+                                                    <div class="mb-2">
+                                                        <select class="form-control" id="medicamento-interno">
+                                                            <option value="">Seleccionar medicamento interno</option>
+                                                            <option value="eritropoyetina">Eritropoyetina alfa</option>
+                                                            <option value="hierro">Hierro sacarosa</option>
+                                                            <option value="heparina">Heparina sódica</option>
+                                                        </select>
+                                                        <button type="button" class="btn btn-sm btn-outline-primary mt-1" onclick="agregarMedicamentoInterno()">Agregar</button>
+                                                    </div>
+                                                    <div id="lista-medicamentos-internos"></div>
+                                                </div>
+                                                <div id="medicamentos-externos" class="mt-3">
+                                                    <h6>Medicamentos Externos</h6>
+                                                    <div class="mb-2">
+                                                        <input type="text" class="form-control" id="medicamento-externo" placeholder="Nombre del medicamento externo">
+                                                        <input type="text" class="form-control mt-1" id="dosis-externa" placeholder="Dosis y frecuencia">
+                                                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1" onclick="agregarMedicamentoExterno()">Agregar Externo</button>
+                                                    </div>
+                                                    <div id="lista-medicamentos-externos"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Plan Terapéutico</label>
+                                                <textarea class="form-control" id="plan-terapeutico" rows="6" placeholder="Plan de manejo, recomendaciones, seguimiento..." required></textarea>
+                                                <div class="mt-2">
+                                                    <label class="form-label">Próxima Cita</label>
+                                                    <input type="date" class="form-control" id="proxima-cita">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Observaciones -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Observaciones Adicionales</label>
+                                        <textarea class="form-control" id="observaciones" rows="3" placeholder="Observaciones adicionales, notas especiales..."></textarea>
+                                    </div>
+
+                                    <!-- Botones de Acción -->
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <button type="submit" class="btn btn-primary me-2">
+                                                <i class="fas fa-save me-1"></i>Guardar Historia Clínica
+                                            </button>
+                                            <button type="button" class="btn btn-success me-2" onclick="generarPDF()">
+                                                <i class="fas fa-file-pdf me-1"></i>Generar PDF
+                                            </button>
+                                            <button type="button" class="btn btn-warning me-2" onclick="generarRIPS()">
+                                                <i class="fas fa-file-export me-1"></i>Generar RIPS
+                                            </button>
+                                            <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">
+                                                <i class="fas fa-times me-1"></i>Cancelar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Pacientes -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Pacientes Recientes</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="tabla-pacientes">
+                                        <thead>
+                                            <tr>
+                                                <th>Nombre</th>
+                                                <th>Documento</th>
+                                                <th>Modalidad</th>
+                                                <th>Última Consulta</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="lista-pacientes">
+                                            <!-- Datos se cargan dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ronda Médica -->
+                    <div class="tab-pane fade" id="ronda-medica" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2><i class="fas fa-stethoscope me-2"></i>Ronda Médica</h2>
+                            <div class="btn-group">
+                                <button class="btn btn-primary btn-sm" onclick="exportarRondaMedica()">
+                                    <i class="fas fa-download me-1"></i>Exportar Excel
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filtros de Turno -->
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Seleccionar Turno</label>
+                                        <select class="form-control" id="filtro-turno-ronda" onchange="filtrarPacientesRonda()">
+                                            <option value="">Todos los turnos</option>
+                                            <option value="LMV">Lunes-Miércoles-Viernes</option>
+                                            <option value="MJS">Martes-Jueves-Sábado</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Modalidad</label>
+                                        <select class="form-control" id="filtro-modalidad-ronda" onchange="filtrarPacientesRonda()">
+                                            <option value="">Todas</option>
+                                            <option value="HD">Hemodiálisis</option>
+                                            <option value="DP">Diálisis Peritoneal</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Horario</label>
+                                        <select class="form-control" id="filtro-horario-ronda" onchange="filtrarPacientesRonda()">
+                                            <option value="">Todos</option>
+                                            <option value="manana">Mañana</option>
+                                            <option value="tarde">Tarde</option>
+                                            <option value="noche">Noche</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button class="btn btn-outline-primary" onclick="filtrarPacientesRonda()">
+                                            <i class="fas fa-filter me-1"></i>Filtrar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Pacientes para Ronda -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Pacientes en Ronda - Consolidado 6 Meses</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-hover" id="tabla-ronda-medica">
+                                        <thead>
+                                            <tr>
+                                                <th>Paciente</th>
+                                                <th>Turno</th>
+                                                <th>Modalidad</th>
+                                                <th>Lab Últimos</th>
+                                                <th>Anemia</th>
+                                                <th>M. Óseo</th>
+                                                <th>Riesgo CV</th>
+                                                <th>Diabetes</th>
+                                                <th>ESA/Hierro</th>
+                                                <th>Acceso</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="lista-ronda-medica">
+                                            <!-- Datos se cargan dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal de Detalle del Paciente -->
+                        <div class="modal fade" id="modalDetallePacienteRonda" tabindex="-1">
+                            <div class="modal-dialog modal-xl">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Detalle del Paciente - Ronda Médica</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h6>Laboratorios Últimos 6 Meses</h6>
+                                                <table class="table table-sm">
+                                                    <thead>
+                                                        <tr><th>Mes</th><th>Hb</th><th>TSAT</th><th>Ferritina</th><th>Ca</th><th>P</th><th>PTH</th></tr>
+                                                    </thead>
+                                                    <tbody id="detalle-laboratorios-6meses">
+                                                        <!-- Datos dinámicos -->
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6>Últimas 3 Sesiones HD</h6>
+                                                <table class="table table-sm">
+                                                    <thead>
+                                                        <tr><th>Fecha</th><th>Peso Pre</th><th>Peso Post</th><th>UF</th><th>Kt/V</th></tr>
+                                                    </thead>
+                                                    <tbody id="detalle-sesiones-hd">
+                                                        <!-- Datos dinámicos -->
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-3">
+                                            <div class="col-md-12">
+                                                <h6>Medicamentos y Dosis Actual</h6>
+                                                <div id="detalle-medicamentos-actual">
+                                                    <!-- Datos dinámicos -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo de Enfermería -->
+                    <div class="tab-pane fade" id="enfermeria" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2><i class="fas fa-user-nurse me-2"></i>Módulo de Enfermería</h2>
+                            <div class="btn-group">
+                                <button class="btn btn-success btn-sm" onclick="nuevaSesionDialisis()">
+                                    <i class="fas fa-plus me-1"></i>Nueva Sesión
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard de Enfermería por Turnos -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>Dashboard por Turnos</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Filtro por Modalidad</label>
+                                        <select class="form-control" id="filtro-modalidad-enfermeria" onchange="filtrarPacientesEnfermeria()">
+                                            <option value="">Todas las modalidades</option>
+                                            <option value="HD">Solo Hemodiálisis</option>
+                                            <option value="DP">Solo Diálisis Peritoneal</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4" id="filtro-turnos-hd">
+                                        <label class="form-label">Turnos HD</label>
+                                        <select class="form-control" id="filtro-turno-enfermeria" onchange="filtrarPacientesEnfermeria()">
+                                            <option value="">Todos los turnos</option>
+                                            <option value="manana">Mañana</option>
+                                            <option value="tarde">Tarde</option>
+                                            <option value="noche">Noche</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 d-flex align-items-end">
+                                        <button class="btn btn-outline-primary" onclick="filtrarPacientesEnfermeria()">
+                                            <i class="fas fa-filter me-1"></i>Aplicar Filtros
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Pacientes con Información Relevante -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Pacientes Asignados</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="tabla-pacientes-enfermeria">
+                                        <thead>
+                                            <tr>
+                                                <th>Paciente</th>
+                                                <th>Modalidad</th>
+                                                <th>Turno/Tipo</th>
+                                                <th>Peso Seco</th>
+                                                <th>Último Peso</th>
+                                                <th>Ganancia</th>
+                                                <th>Acceso/Estado</th>
+                                                <th>Alertas</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="lista-pacientes-enfermeria">
+                                            <!-- Datos se cargan dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal para Documentar Sesión -->
+                        <div class="modal fade" id="modalDocumentarSesion" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Documentar Sesión de Diálisis</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form id="form-documentar-sesion">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6>Datos Pre-Sesión</h6>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">Peso Pre-Sesión (kg)</label>
+                                                        <input type="number" step="0.1" class="form-control" id="peso-pre-sesion" required>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">PA Pre-Sesión (mmHg)</label>
+                                                        <input type="text" class="form-control" id="pa-pre-sesion" placeholder="120/80" required>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">FC Pre-Sesión (lpm)</label>
+                                                        <input type="number" class="form-control" id="fc-pre-sesion" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>Datos Post-Sesión</h6>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">Peso Post-Sesión (kg)</label>
+                                                        <input type="number" step="0.1" class="form-control" id="peso-post-sesion" required>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">PA Post-Sesión (mmHg)</label>
+                                                        <input type="text" class="form-control" id="pa-post-sesion" placeholder="120/80" required>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <label class="form-label">FC Post-Sesión (lpm)</label>
+                                                        <input type="number" class="form-control" id="fc-post-sesion" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" id="campos-hemodialisis">
+                                                <div class="col-md-12">
+                                                    <h6>Parámetros de Hemodiálisis</h6>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-2">
+                                                        <label class="form-label">UF Programada (mL)</label>
+                                                        <input type="number" class="form-control" id="uf-programada">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-2">
+                                                        <label class="form-label">UF Real (mL)</label>
+                                                        <input type="number" class="form-control" id="uf-real">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-2">
+                                                        <label class="form-label">QB (mL/min)</label>
+                                                        <input type="number" class="form-control" id="flujo-sanguineo">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" id="campos-dialisis-peritoneal" style="display: none;">
+                                                <div class="col-md-12">
+                                                    <h6>Parámetros de Diálisis Peritoneal</h6>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-2">
+                                                        <label class="form-label">Volumen Intercambio (L)</label>
+                                                        <input type="number" step="0.1" class="form-control" id="volumen-intercambio">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-2">
+                                                        <label class="form-label">UF Neta Diaria (mL)</label>
+                                                        <input type="number" class="form-control" id="uf-neta-diaria">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Observaciones</label>
+                                                <textarea class="form-control" id="observaciones-sesion" rows="3" placeholder="Observaciones de la sesión, complicaciones, eventos adversos..."></textarea>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="btn btn-primary" onclick="guardarSesionDialisis()">
+                                            <i class="fas fa-save me-1"></i>Guardar Sesión
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal para Evaluación de Acceso Vascular -->
+                        <div class="modal fade" id="modalEvaluacionAcceso" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Evaluación de Acceso Vascular</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form id="form-evaluacion-acceso">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6>Tests de Evaluación</h6>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">1. Test de Thrill y Soplo</label>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <select class="form-control" id="thrill">
+                                                                    <option value="">Palpación Thrill</option>
+                                                                    <option value="presente">Presente</option>
+                                                                    <option value="debil">Débil</option>
+                                                                    <option value="ausente">Ausente</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <select class="form-control" id="soplo">
+                                                                    <option value="">Auscultación Soplo</option>
+                                                                    <option value="continuo">Continuo</option>
+                                                                    <option value="disminuido">Disminuido</option>
+                                                                    <option value="ausente">Ausente</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label">2. Prueba de Flujo</label>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <label class="form-label">Tiempo llenado venoso (seg)</label>
+                                                                <input type="number" class="form-control" id="tiempo-llenado">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label class="form-label">Presión venosa (mmHg)</label>
+                                                                <input type="number" class="form-control" id="presion-venosa">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label">3. Índice de Maduración</label>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <label class="form-label">Diámetro vena (mm)</label>
+                                                                <input type="number" step="0.1" class="form-control" id="diametro-vena">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label class="form-label">Longitud trayecto (cm)</label>
+                                                                <input type="number" step="0.1" class="form-control" id="longitud-trayecto">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label">4. Test de Recirculación</label>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <label class="form-label">Muestra arterial (M1)</label>
+                                                                <input type="number" step="0.1" class="form-control" id="muestra-arterial">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label class="form-label">Muestra venosa (M2)</label>
+                                                                <input type="number" step="0.1" class="form-control" id="muestra-venosa">
+                                                            </div>
+                                                        </div>
+                                                        <div class="mt-2">
+                                                            <label class="form-label">Recirculación Calculada (%)</label>
+                                                            <input type="number" step="0.1" class="form-control" id="recirculacion-calculada" readonly>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <h6>Evaluación Adicional</h6>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">5. Prueba de Compresión</label>
+                                                        <select class="form-control" id="compresion-dial">
+                                                            <option value="">Resultado</option>
+                                                            <option value="normal">Normal</option>
+                                                            <option value="estenosis-proximal">Estenosis Proximal</option>
+                                                            <option value="estenosis-distal">Estenosis Distal</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label">6. Score de Riesgo IA</label>
+                                                        <div class="alert alert-info">
+                                                            <strong>Score Calculado: <span id="score-riesgo-acceso">-</span></strong><br>
+                                                            <span id="interpretacion-score">Completar evaluación para calcular</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label">7. Registro Fotográfico</label>
+                                                        <input type="file" class="form-control" id="foto-acceso" accept="image/*">
+                                                        <small class="text-muted">Opcional: Capturar imagen del acceso vascular</small>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Observaciones</label>
+                                                        <textarea class="form-control" id="observaciones-acceso" rows="4" placeholder="Observaciones adicionales sobre el acceso vascular..."></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="btn btn-primary" onclick="guardarEvaluacionAcceso()">
+                                            <i class="fas fa-save me-1"></i>Guardar Evaluación
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Los demás módulos continuarían aquí... -->
+                    <!-- Por brevedad, incluiré solo los elementos principales de cada módulo -->
+
+                    <!-- Anemia con IA -->
+                    <div class="tab-pane fade" id="anemia-ia" role="tabpanel">
+                        <h2><i class="fas fa-brain me-2"></i>Módulo de Anemia con IA</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Predicciones IA</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label>Predicción Hb 4 semanas</label>
+                                            <div class="progress">
+                                                <div class="progress-bar" role="progressbar" style="width: 75%">10.2 g/dL</div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label>Recomendación ESA</label>
+                                            <div class="alert alert-success">Mantener dosis actual</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trabajo Social -->
+                    <div class="tab-pane fade" id="trabajo-social" role="tabpanel">
+                        <h2><i class="fas fa-hands-helping me-2"></i>Módulo de Trabajo Social</h2>
+                        <!-- Contenido del módulo de trabajo social -->
+                    </div>
+
+                    <!-- Psicología -->
+                    <div class="tab-pane fade" id="psicologia" role="tabpanel">
+                        <h2><i class="fas fa-brain me-2"></i>Módulo de Psicología</h2>
+                        <!-- Contenido del módulo de psicología -->
+                    </div>
+
+                    <!-- Farmacia -->
+                    <div class="tab-pane fade" id="farmacia" role="tabpanel">
+                        <h2><i class="fas fa-pills me-2"></i>Módulo de Farmacia</h2>
+                        <!-- Contenido del módulo de farmacia -->
+                    </div>
+
+                    <!-- Trasplante CAC -->
+                    <div class="tab-pane fade" id="trasplante" role="tabpanel">
+                        <h2><i class="fas fa-heart me-2"></i>Módulo de Trasplante CAC</h2>
+                        <!-- Contenido del módulo de trasplante -->
+                    </div>
+
+                    <!-- Laboratorios -->
+                    <div class="tab-pane fade" id="laboratorios" role="tabpanel">
+                        <h2><i class="fas fa-vials me-2"></i>Módulo de Laboratorios</h2>
+                        <!-- Contenido del módulo de laboratorios -->
+                    </div>
+
+                    <!-- Reportes -->
+                    <div class="tab-pane fade" id="reportes" role="tabpanel">
+                        <h2><i class="fas fa-chart-bar me-2"></i>Módulo de Reportes</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Reportes Disponibles</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <button class="btn btn-outline-primary mb-2 w-100" onclick="generarReporteTurno()">
+                                            <i class="fas fa-clock me-1"></i>Reporte por Turno
+                                        </button>
+                                        <button class="btn btn-outline-primary mb-2 w-100" onclick="generarReportePaciente()">
+                                            <i class="fas fa-user me-1"></i>Reporte Individual
+                                        </button>
+                                        <button class="btn btn-outline-primary mb-2 w-100" onclick="generarReporteIndicadores()">
+                                            <i class="fas fa-chart-line me-1"></i>Indicadores Unidad
+                                        </button>
+                                        <button class="btn btn-outline-primary mb-2 w-100" onclick="generarReporteNacional()">
+                                            <i class="fas fa-globe me-1"></i>Reporte Nacional
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="static/js/sigur.js"></script>
+</body>
+</html>
